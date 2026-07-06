@@ -1,0 +1,562 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Iot.Device.MulticastDns</name>
+    </assembly>
+    <members>
+        <member name="T:Iot.Device.MulticastDns.Entities.SrvRecord">
+            <summary>
+            Represents a SRV Record Resource (DNS Resource Type 33).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.SrvRecord.#ctor(System.String,System.UInt16,System.UInt16,System.UInt16,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.SrvRecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record is about.</param>
+            <param name="priority">The priority of this SRVRecord.</param>
+            <param name="weight">The weight of this SRVRecord.</param>
+            <param name="port">The port of this SRVRecord.</param>
+            <param name="targetDomain">The targetDomain of this SRVRecord.</param>
+            <param name="ttl">The TTL of this SRVRecord.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.SrvRecord.Port">
+            <summary>
+            Gets or sets the port of this SRVRecord.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.SrvRecord.Priority">
+            <summary>
+            Gets or sets the priority of this SRVRecord.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.SrvRecord.Weight">
+            <summary>
+            Gets or sets the weight of this SRVRecord.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.SrvRecord.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.Message">
+            <summary>
+            The class whom represents a Multicast DNS message.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Message._questions">
+            <summary>
+            The list of <see cref="T:Iot.Device.MulticastDns.Entities.Question">Questions</see> in the message.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Message._answers">
+            <summary>
+            The list of <see cref="T:Iot.Device.MulticastDns.Entities.Resource">Answers</see> in the message.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Message._servers">
+            <summary>
+            The list of <see cref="T:Iot.Device.MulticastDns.Entities.Resource">Servers</see> in the message.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Message._additionals">
+            <summary>
+            The list of <see cref="T:Iot.Device.MulticastDns.Entities.Resource">Additional Resources</see> in the message.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Message" /> class.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.#ctor(Iot.Device.MulticastDns.Enum.DnsHeaderFlags)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Message" /> class.
+            </summary>
+            <param name="flags">The header flags for this message.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.#ctor(System.Byte[])">
+            <summary>
+            Initializes an instance of Message.
+            </summary>
+            <param name="data">The byte[] containing a message.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.GetQuestions">
+            <summary>
+            Returns the <see cref="T:Iot.Device.MulticastDns.Entities.Question">Questions</see> in this message.
+            </summary>
+            <returns>An array of Questions.</returns>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.GetResources">
+            <summary>
+            Returns the <see cref="T:Iot.Device.MulticastDns.Entities.Resource">Resources</see> in this message.
+            </summary>
+            <returns>An array of Resources.</returns>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.AddQuestion(Iot.Device.MulticastDns.Entities.Question)">
+            <summary>
+            Adds a Question to the message.
+            </summary>
+            <param name="question">The Question to add.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Message.GetBytes">
+            <summary>
+            Returns a byte[] representation of this message.
+            </summary>
+            <returns>A byte[] representation of this message.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.Question">
+            <summary>
+            A Multicast DNS message potentially contains Questions.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Question.#ctor(System.String,Iot.Device.MulticastDns.Enum.DnsResourceType,System.UInt16)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Question" /> class.
+            </summary>
+            <param name="domain">The domain this question is about.</param>
+            <param name="queryType">The Type of DNS Resource being queried.</param>
+            <param name="queryClass">The class of Query this Question is about.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Question.Domain">
+            <summary>
+            Gets the domain this question is about.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Question.QueryType">
+            <summary>
+            Gets the Type of DNS Resource being queried.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Question.QueryClass">
+            <summary>
+            Gets the class of Query this Question is about.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Question.GetBytes">
+            <summary>
+            Returns a byte[] representation of this Question.
+            </summary>
+            <returns>A byte[] representation of this Question.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.Resource">
+            <summary>
+            A Resource is part of a Message and can be an Answer, a Server or an Additional Resource.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Resource.ClassInternetCacheFlush">
+            <summary>
+            Internet class with the cache-flush bit set (RFC 6762 §11.3). Default for outgoing mDNS records.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Entities.Resource.ClassInternet">
+            <summary>
+            Internet class (IN). Standard DNS class for internet records.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Resource.#ctor(System.String,Iot.Device.MulticastDns.Enum.DnsResourceType,System.Int32,System.UInt16)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Resource" /> class.
+            </summary>
+            <param name="domain">The domain this resource is about.</param>
+            <param name="type">The type of this resource.</param>
+            <param name="ttl">The TTL of this resource.</param>
+            <param name="resourceClass">The DNS class of this resource.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Resource.#ctor(System.String,System.Int32,System.UInt16)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Resource" /> class.
+            </summary>
+            <param name="domain">The domain this resource is about.</param>
+            <param name="ttl">The TTL of this resource.</param>
+            <param name="resourceClass">The DNS class of this resource.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Resource.Domain">
+            <summary>
+            Gets The domain this resource is about.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Resource.ResourceType">
+            <summary>
+            Gets The type of this resource.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Resource.ResourceClass">
+            <summary>
+            Gets The class of this resource.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.Resource.Ttl">
+            <summary>
+            Gets or sets The TTL of this resource.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Resource.GetBytes">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Resource.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.Response">
+            <summary>
+            A Multicast DNS Response Message.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Response.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.Response" /> class.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Response.AddAdditional(Iot.Device.MulticastDns.Entities.Resource)">
+            <summary>
+            Adds an additional resource to the Response message.
+            </summary>
+            <param name="resource">The additional resource to add.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.Response.AddAnswer(Iot.Device.MulticastDns.Entities.Resource)">
+            <summary>
+            Adds an answer to the Response message.
+            </summary>
+            <param name="resource">The answer resource to add.</param>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.AddressResource">
+            <summary>
+            The base class for Address resources.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.AddressResource.#ctor(System.String,Iot.Device.MulticastDns.Enum.DnsResourceType,System.Int32,System.UInt16)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.AddressResource" /> class.
+            </summary>
+            <param name="domain">The domain this Record points to.</param>
+            <param name="type">The type of this resource.</param>
+            <param name="ttl">The TTL of this resource.</param>
+            <param name="resourceClass">The DNS class of this resource.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.AddressResource.Address">
+            <summary>
+            Gets or sets the address that points to the domain.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.AddressResource.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.ARecord">
+            <summary>
+            Represents an A Record Resource (DNS Resource Type 1).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.ARecord.#ctor(System.String,System.Net.IPAddress,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.ARecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record points to.</param>
+            <param name="address">The IPV4 address that points to the domain.</param>
+            <param name="ttl">The TTL of this resource.</param>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.CnameRecord">
+            <summary>
+            Represents a CNAME Record Resource (DNS Resource Type 5).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.CnameRecord.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.CnameRecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record is about.</param>
+            <param name="targetDomain">The targetDomain which is a CNAME for the domain.</param>
+            <param name="ttl">The TTL of this resource.</param>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.PtrRecord">
+            <summary>
+            Represents a PTR Record Resource (DNS Resource Type 12).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.PtrRecord.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.PtrRecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record is about.</param>
+            <param name="targetDomain">The targetDomain which points to the domain.</param>
+            <param name="ttl">The TTL of this resource.</param>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.TxtRecord">
+            <summary>
+            Represents a TXT Record Resource (DNS Resource Type 16).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.TxtRecord.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.TxtRecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record is about.</param>
+            <param name="txt">The text this resource represents.</param>
+            <param name="ttl">The TTL of this SRVRecord.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.TxtRecord.Txt">
+            <summary>
+            Gets the text this resource represents.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.TxtRecord.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.AaaaRecord">
+            <summary>
+            Represents an AAAA Record Resource (DNS Resource Type 28).
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.AaaaRecord.#ctor(System.String,System.Net.IPAddress,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.AaaaRecord" /> class.
+            </summary>
+            <param name="domain">The domain this Record points to.</param>
+            <param name="address">The IPV6 address that points to the domain.</param>
+            <param name="ttl">The TTL of this resource.</param>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.AnyRecord">
+            <summary>
+            Represents a DNS resource record with type ANY (255).
+            Since RR type 255 does not define a structured RDATA format, this implementation
+            preserves the record data as raw bytes and returns it unchanged when serialized.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.AnyRecord.Data">
+            <summary>
+            Gets the raw data bytes of this record.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.AnyRecord.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Entities.TargetResource">
+            <summary>
+            The base class for a Target Resource.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.TargetResource.#ctor(System.String,Iot.Device.MulticastDns.Enum.DnsResourceType,System.Int32,System.UInt16)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.Entities.TargetResource" /> class.
+            </summary>
+            <param name="domain">The domain this Record points to.</param>
+            <param name="type">The type of this resource.</param>
+            <param name="ttl">The TTL of this resource.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.Entities.TargetResource.Target">
+            <summary>
+            Gets or sets the target this resource points to.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.Entities.TargetResource.GetBytesInternal">
+            <summary>
+            Returns a byte[] representation of this Resource.
+            </summary>
+            <returns>A byte[] representation of this Resource.</returns>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Enum.MulticastDnsStatus">
+            <summary>
+            The MulticastDns status of the service
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.MulticastDnsStatus.Running">
+            <summary>
+            The service is running
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.MulticastDnsStatus.Stopped">
+            <summary>
+            The Service is stopped
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.MulticastDnsStatus.Error">
+            <summary>
+            The Service is in error
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Enum.DnsHeaderFlags">
+             <summary>
+             The DNS header flags are a 16 bit value according to RFC1035 section 4.1.1.
+             </summary>
+             <remarks>
+             The bits are ordened as following with bith 0 indicating a query or a response:
+             
+               0  1  2  3  4  5  6  7  8  9  0  1  2  3  4  5
+             +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+             |QR|   Opcode  |AA|TC|RD|RA|   Z    |   RCODE   |
+             +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+            
+             See https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1 for full explanation.
+             </remarks>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsHeaderFlags.Query">
+            <summary>
+            Indicates a DNS query
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsHeaderFlags.Response">
+            <summary>
+            Indicates a DNS response (QR=1).
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsHeaderFlags.AuthoritativeAnswer">
+            <summary>
+            Indicates an authoritative answer (AA=1).
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.Enum.DnsResourceType">
+            <summary>
+            The type of DNS resource.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.A">
+            <summary>
+            DNS Resource Type A.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.CNAME">
+            <summary>
+            DNS Resource Type CNAME.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.PTR">
+            <summary>
+            DNS Resource Type PTR.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.TXT">
+            <summary>
+            DNS Resource Type TXT.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.AAAA">
+            <summary>
+            DNS Resource Type AAAA.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.SRV">
+            <summary>
+            DNS Resource Type SRV.
+            </summary>
+        </member>
+        <member name="F:Iot.Device.MulticastDns.Enum.DnsResourceType.ANY">
+            <summary>
+            DNS Resource Type ANY.
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.EventArgs.MulticastDnsStatusEventArgs">
+            <summary>
+            The EventArgs used to pass the status of the service.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.EventArgs.MulticastDnsStatusEventArgs.#ctor(Iot.Device.MulticastDns.Enum.MulticastDnsStatus,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.EventArgs.MulticastDnsStatusEventArgs" /> class.
+            </summary>
+            <param name="status">The communicated status of the service.</param>
+            <param name="message">The optional message accompanying the status.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.EventArgs.MulticastDnsStatusEventArgs.Status">
+            <summary>
+            Gets the communicated status of the service.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.EventArgs.MulticastDnsStatusEventArgs.Message">
+            <summary>
+            Gets the optional message accompanying the status.
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.EventArgs.MessageReceivedEventArgs">
+            <summary>
+            The EventArgs used to pass the information about a received message.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.EventArgs.MessageReceivedEventArgs.#ctor(Iot.Device.MulticastDns.Entities.Message)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.EventArgs.MessageReceivedEventArgs" /> class.
+            </summary>
+            <param name="message">The received message.</param>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.EventArgs.MessageReceivedEventArgs.Response">
+            <summary>
+            Gets or sets the response the consumer of these EventArgs wants to send.
+            </summary>
+        </member>
+        <member name="P:Iot.Device.MulticastDns.EventArgs.MessageReceivedEventArgs.Message">
+            <summary>
+            Gets the received message.
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.MulticastDnsService">
+            <summary>
+            Multicast DNS (mDNS) is a computer networking protocol that resolves hostnames to IP addresses within local networks.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.MulticastDnsService.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Iot.Device.MulticastDns.MulticastDnsService" /> class.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.MulticastDnsService.Start">
+            <summary>
+            Start the worker thread that will listen for Multicast packets.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.MulticastDnsService.Stop">
+            <summary>
+            Stop the worker thread that is listening for Multicast packets.
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.MulticastDnsService.MessageReceivedEventHandler">
+            <summary>
+            The delegate that will be invoked when a Multicast DNS message is received.
+            </summary>
+            <param name="sender">The MulticastDNSService instance that received the message.</param>
+            <param name="e">The MessageReceivedEventArgs containing the received message.</param>
+        </member>
+        <member name="E:Iot.Device.MulticastDns.MulticastDnsService.MessageReceived">
+            <summary>
+            The event that is raised when a Multicast DNS message is received.
+            </summary>
+        </member>
+        <member name="T:Iot.Device.MulticastDns.MulticastDnsService.MulticastDnsStatusChangedEventHandler">
+            <summary>
+            The delegate that will be invoked when the status of a Multicast DNS service is changed.
+            </summary>
+            <param name="sender">The MulticastDNSService instance that is reporting its status.</param>
+            <param name="e">The MulticastDnsStatusEventArgs containing the status and an optional message.</param>
+        </member>
+        <member name="E:Iot.Device.MulticastDns.MulticastDnsService.StatusChanged">
+            <summary>
+            The event that is raised when the status of a Multicast DNS service is changed.
+            </summary>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.MulticastDnsService.Send(Iot.Device.MulticastDns.Entities.Message)">
+            <summary>
+            Sends a Multicast DNS message.
+            </summary>
+            <param name="message">The message to be sent.</param>
+        </member>
+        <member name="M:Iot.Device.MulticastDns.MulticastDnsService.Dispose">
+            <summary>
+            Dispose the Multicast DNS Service which causes it to stop listening.
+            </summary>
+        </member>
+    </members>
+</doc>

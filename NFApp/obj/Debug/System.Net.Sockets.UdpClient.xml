@@ -1,0 +1,324 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>System.Net.Sockets.UdpClient</name>
+    </assembly>
+    <members>
+        <member name="T:System.Net.Sockets.MulticastOption">
+            <summary>
+            Contains option values for IP multicast management on socket 
+            using <see cref="M:System.Net.Sockets.Socket.SetSocketOption(System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,System.Byte[])"/>
+            </summary>
+        </member>
+        <member name="M:System.Net.Sockets.MulticastOption.#ctor(System.Net.IPAddress)">
+            <summary>
+            New instance of the MulticastOption class with the specified IP multicast address group
+            </summary>
+            <param name="multicastAddress">Multicast <see cref="T:System.Net.IPAddress"/></param>
+        </member>
+        <member name="M:System.Net.Sockets.MulticastOption.#ctor(System.Net.IPAddress,System.Net.IPAddress)">
+            <summary>
+            New instance of the MulticastOption class with the specified IP multicast address group and local address
+            </summary>
+            <param name="multicastAddress">Multicast <see cref="T:System.Net.IPAddress"/></param>
+            <param name="localAddress">Local <see cref="T:System.Net.IPAddress"/> associated to multicast group</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="localAddress"/> is null or <paramref name="multicastAddress"/> is null</exception>
+        </member>
+        <member name="P:System.Net.Sockets.MulticastOption.MultiCastAddress">
+            <summary>
+            Multicast group <see cref="T:System.Net.IPAddress"/>
+            </summary>
+        </member>
+        <member name="P:System.Net.Sockets.MulticastOption.LocalAddress">
+            <summary>
+            Local <see cref="T:System.Net.IPAddress"/>
+            </summary>
+        </member>
+        <member name="M:System.Net.Sockets.MulticastOption.GetBytes">
+            <summary>
+            Get binary encoded value of the <see cref="T:System.Net.Sockets.MulticastOption"/> object
+            </summary>
+            <returns>Byte array for use in calls to <see cref="M:System.Net.Sockets.Socket.SetSocketOption(System.Net.Sockets.SocketOptionLevel,System.Net.Sockets.SocketOptionName,System.Byte[])"/></returns>
+        </member>
+        <member name="T:System.Net.Sockets.UdpClient">
+            <summary>
+            Provides User Datagram Protocol (UDP) network services. Can be used for both client and server roles.
+            </summary>
+            <remarks>
+            <para>
+            For the Receive methods if the buffer is smaller than the packet to receive it will be truncated to
+            the buffer size without warning. Indeed "lwIP", the TCP/IP stack used commonly by RTOS, doesn't
+            support the MSG_TRUNC socket option in calls to recvfrom to return the real length of the datagram
+            when it is longer than the passed buffer opposite to common Un*x implementations.
+            </para>
+            <para>
+            <see cref="M:System.Net.Sockets.UdpClient.#ctor(System.String,System.Int32)"/> and <code>Connect</code> methods establish a default remote host.
+            Once established, you do not have to specify a remote host in each call to the <code>Send</code> methods.
+            Additionally, once a remote host is established the datagram received from other hosts will be discarded.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.#ctor">
+            <summary>
+            Create a new <see cref="T:System.Net.Sockets.UdpClient"/> that is not bind to any local port at this time. 
+            Requires a call to connect to be bind locally on some udp port.
+            </summary>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.#ctor(System.Int32)">
+            <summary>
+            Create a new <see cref="T:System.Net.Sockets.UdpClient"/> and bind it to the local port number provided on
+            all IP addresses (<see cref="F:System.Net.IPAddress.Any"/>) 
+            </summary>
+            <param name="port">The local port number from which you intend to communicate.</param>
+            <exception cref="T:System.ArgumentOutOfRangeException">The port parameter is not between 0 and 65535.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.#ctor(System.Net.IPEndPoint)">
+            <summary>
+            Create a new <see cref="T:System.Net.Sockets.UdpClient"/> and bind it to the specified local endpoint.
+            </summary>
+            <param name="localEP">An <see cref="T:System.Net.IPEndPoint"/> that represents the local endpoint to which bind the UDP connection.</param>
+            <exception cref="T:System.ArgumentNullException">locelEP is null.</exception>
+            <exception cref="T:System.ArgumentException">localEP isn't an IPv4 Address</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.#ctor(System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the UdpClient class and establishes a default remote host.
+            </summary>
+            <param name="hostname">The name of the remote DNS host to which you intend to connect.</param>
+            <param name="port">The remote port number to which you intend to connect.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="hostname"/> is null</exception>
+            <remarks>
+            This constructor initializes a new <see cref="T:System.Net.Sockets.UdpClient"/> and establishes a remote host using the 
+            hostname and port parameters. 
+            </remarks>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.Active">
+            <summary>
+            Gets or sets a value indicating whether a default remote host has been established.
+            </summary>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.Available">
+            <summary>
+            Amount of data received from the network that is available to read.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.Client">
+            <summary>
+            Get underlying <see cref="T:System.Net.Sockets.Socket"/>
+            </summary>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.Ttl">
+            <summary>
+            Time To Live (TTL) value of the IP packets sent through the <see cref="T:System.Net.Sockets.UdpClient"/>
+            </summary>
+            <exception cref="T:System.ArgumentOutOfRangeException">TTl must be a value between 0 and 255 </exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.MulticastLoopback">
+            <summary>
+            Specify if multicast packets delivered to the sending application.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.EnableBroadcast">
+            <summary>
+            Specify if the <see cref="T:System.Net.Sockets.UdpClient"/> can send broadcast packet.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.ExclusiveAddressUse">
+            <summary>
+            Specify if the <see cref="T:System.Net.Sockets.UdpClient"/> allows only one client per port.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="P:System.Net.Sockets.UdpClient.DontFragment">
+            <summary>
+            Allows fragmentation of IP datagram send through this <see cref="T:System.Net.Sockets.UdpClient"/>. This controls the IP DF flag.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Connect(System.Net.IPAddress,System.Int32)">
+            <summary>
+            Establishes a default remote host using the specified IP address and port number.
+            </summary>
+            <param name="addr">The <see cref="T:System.Net.IPAddress"/> of the remote host to which you intend to send data.</param>
+            <param name="port">The port number to which you intend send data.</param>
+            <exception cref="T:System.ArgumentOutOfRangeException"><paramref name="port"/> is not between 0 and 65535</exception>
+            <exception cref="T:System.ArgumentNullException"><paramref name="addr"/> is null</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Connect(System.Net.IPEndPoint)">
+            <summary>
+            Establishes a default remote host using the specified IP address and port number.
+            </summary>
+            <param name="endPoint">An <see cref="T:System.Net.IPEndPoint"/> that specifies the network endpoint to which you intend to send data.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="endPoint"/> is null</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Connect(System.String,System.Int32)">
+            <summary>
+            Establishes a default remote host using the specified IP address and port number.
+            </summary>
+            <param name="hostname"></param>
+            <param name="port"></param>
+            <exception cref="T:System.ArgumentOutOfRangeException"><paramref name="port"/> is not between 0 and 65535</exception>
+            <exception cref="T:System.ArgumentNullException"><paramref name="hostname"/> is null</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="hostname"/> is not resolvable to an IPv4 address</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+            <remarks>
+            The Connect method establishes a default remote host using the values specified in the port and hostname parameters.
+            Once established, you do not have to specify a remote host in each call to the <see cref="M:System.Net.Sockets.UdpClient.Send(System.Byte[])"/> method.
+            </remarks>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Receive(System.Byte[],System.Net.IPEndPoint@)">
+            <summary>
+            Receive an UDP datagram that was sent by a remote host and store it in buffer.
+            </summary>
+            <param name="buffer">A byte array to store the datagram data</param>
+            <param name="remoteEP">An <see cref="T:System.Net.IPEndPoint"/> that represents the remote host from which the data was sent.</param>
+            <returns>Length of the datagram received. Will be equal to the size of <paramref name="buffer"/> if the datagram size was equal or bigger than the <paramref name="buffer"/> size.</returns>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+            <remarks>
+            If the buffer is smaller than the packet to receive it will be truncated to
+            the buffer size without warning. Indeed "lwIP", the TCP/IP stack used commonly by RTOS, doesn't
+            support the MSG_TRUNC socket option in calls to recvfrom to return the real length of the datagram
+            when it is longer than the passed buffer opposite to common Un*x implementations.
+            </remarks>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Receive(System.Byte[],System.Int32,System.Int32,System.Net.IPEndPoint@)">
+            <summary>
+            Receive an UDP datagram that was sent by a remote host and store it in buffer.
+            </summary>
+            <param name="buffer">A byte array to store the datagram data.</param>
+            <param name="offset">Offset where the datagram received must be stored in <paramref name="buffer"/>.</param>
+            <param name="size">Maximum size of the datagram to receive.</param>
+            <param name="remoteEP">An <see cref="T:System.Net.IPEndPoint"/> that represents the remote host from which the data was sent.</param>
+            <returns>Length of the datagram received. Will be equal to the size of <paramref name="buffer"/> if the datagram size was equal or bigger than the <paramref name="buffer"/> size.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="buffer"/> is null</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="buffer"/> length is too short compared to <paramref name="offset"/> and <paramref name="size"/></exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+            <remarks>
+            If <paramref name="size"/> is smaller than the packet to receive it will be truncated to
+            a length of <paramref name="size"/> without warning. Indeed "lwIP", the TCP/IP stack used commonly by RTOS, doesn't
+            support the MSG_TRUNC socket option in calls to recvfrom to return the real length of the datagram
+            when it is longer than the passed buffer opposite to common Un*x implementations.
+            </remarks>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Send(System.Byte[],System.Int32,System.Int32,System.Net.IPEndPoint)">
+            <summary>
+            Sends a UDP datagram to the specified remote host.
+            </summary>
+            <param name="dgram">ByteArray containing the datagram to send.</param>
+            <param name="offset">Offset where the datagram start in <paramref name="dgram"/>.</param>
+            <param name="size">Length of the datagram.</param>
+            <param name="endPoint">Remote endpoint to send the datagram to. Must be <code>null</code> if the <see cref="T:System.Net.Sockets.UdpClient"/> is connected to a remote endpoint.</param>
+            <returns>Number of byte sent</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="dgram"/> is null</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="dgram"/> length is too short compared to <paramref name="offset"/> and <paramref name="size"/></exception>
+            <exception cref="T:System.InvalidOperationException">A remote <paramref name="endPoint"/> is specified but the <see cref="T:System.Net.Sockets.UdpClient"/> is already connected. 
+            Or remote <paramref name="endPoint"/> is null but <see cref="T:System.Net.Sockets.UdpClient"/> is not connected.</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Send(System.Byte[],System.Net.IPEndPoint)">
+            <summary>
+            Sends a UDP datagram to the specified remote host.
+            </summary>
+            <param name="dgram">ByteArray containing the datagram to send</param>
+            <param name="endPoint">Remote endpoint to send the datagram to. Must be <code>null</code> if the <see cref="T:System.Net.Sockets.UdpClient"/> is connected to a remote endpoint.</param>
+            <returns>Number of byte sent</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="dgram"/> is null.</exception>
+            <exception cref="T:System.InvalidOperationException">A remote <paramref name="endPoint"/> is specified but the <see cref="T:System.Net.Sockets.UdpClient"/> is already connected. 
+            Or remote <paramref name="endPoint"/> is null but <see cref="T:System.Net.Sockets.UdpClient"/> is not connected.</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Send(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Send an UDP datagram to the connected host.
+            </summary>
+            <param name="dgram">ByteArray containing the datagram to send.</param>
+            <param name="offset">Offset where the datagram start in <paramref name="dgram"/>.</param>
+            <param name="size">Length of the datagram.</param>
+            <returns>Number of byte sent</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="dgram"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="dgram"/> length is too short compared to <paramref name="offset"/> and <paramref name="size"/>.</exception>
+            <exception cref="T:System.InvalidOperationException">The <see cref="T:System.Net.Sockets.UdpClient"/> is not connected.</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Send(System.Byte[])">
+            <summary>
+            Send an UDP datagram to the connected host.
+            </summary>
+            <param name="dgram">ByteArray containing the datagram to send</param>
+            <returns>Number of byte sent</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="dgram"/> is null</exception>
+            <exception cref="T:System.InvalidOperationException">The <see cref="T:System.Net.Sockets.UdpClient"/> is not connected.</exception>
+            <exception cref="T:System.ObjectDisposedException"><see cref="T:System.Net.Sockets.UdpClient"/> is already disposed.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.JoinMulticastGroup(System.Net.IPAddress)">
+            <summary>
+            Adds the <see cref="T:System.Net.Sockets.UdpClient"/> to a multicast group.
+            </summary>
+            <param name="multicastAddr"><see cref="T:System.Net.IPAddress"/> of the multicast group to join.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="multicastAddr"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="multicastAddr"/> isn't an IPv4 address.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.JoinMulticastGroup(System.Net.IPAddress,System.Net.IPAddress)">
+            <summary>
+            Adds the <see cref="T:System.Net.Sockets.UdpClient"/> to a multicast group.
+            </summary>
+            <param name="multicastAddr"><see cref="T:System.Net.IPAddress"/> of the multicast group to join.</param>
+            <param name="localAddress">Local <see cref="T:System.Net.IPAddress"/> for joining the group.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="localAddress"/> or <paramref name="multicastAddr"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="localAddress"/> or <paramref name="multicastAddr"/> isn't an IPv4 address.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.DropMulticastGroup(System.Net.IPAddress)">
+            <summary>
+            Leaves a multicast group address
+            </summary>
+            <param name="multicastAddr"><see cref="T:System.Net.IPAddress"/> of the multicast group to leave.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="multicastAddr"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="multicastAddr"/> isn't an IPv4 address.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.SetMulticastInterface(System.Net.IPAddress)">
+            <summary>
+            Define the local address (and thus interface) used to send multicast packets from this UdpClient
+            This is only recommended on multi-homed systems
+            </summary>
+            <param name="localAddress">IP address of the interface used to send multicast packets</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="localAddress"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="localAddress"/> isn't an IPv4 address.</exception>
+            <exception cref="T:System.Net.Sockets.SocketException">Error on the underlying socket.</exception>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Close">
+            <summary>
+            Close the connection.
+            </summary>
+        </member>
+        <member name="M:System.Net.Sockets.UdpClient.Dispose">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>
