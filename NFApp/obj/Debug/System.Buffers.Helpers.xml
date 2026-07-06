@@ -1,0 +1,623 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>System.Buffers.Helpers</name>
+    </assembly>
+    <members>
+        <member name="T:System.Buffers.Helpers.BitConverter.BigEndianBitConverter">
+            <summary>
+            The <see cref="T:System.Buffers.Helpers.BitConverter.BigEndianBitConverter"/> class offers methods to convert to and from a byte[] in a Big Endian manner.
+            </summary>
+        </member>
+        <member name="P:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.IsLittleEndian">
+            <summary>
+            Indicates if this converter instance is Little Endian.
+            </summary>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Char)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Int16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Int32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Int64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.UInt16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.UInt32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.UInt64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Single)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.GetBytes(System.Double)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToChar(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToUInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToUInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToUInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToSingle(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.BigEndianBitConverter.ToDouble(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="T:System.Buffers.Helpers.BitConverter.EndianBitConverter">
+            <summary>
+            The <see cref="T:System.Buffers.Helpers.BitConverter.EndianBitConverter"/> class is the base class for Little and Big Endian Converters.
+            </summary>
+        </member>
+        <member name="P:System.Buffers.Helpers.BitConverter.EndianBitConverter.Big">
+            <summary>
+            Gets a static instance of a <see cref="T:System.Buffers.Helpers.BitConverter.BigEndianBitConverter"/>.
+            </summary>
+        </member>
+        <member name="P:System.Buffers.Helpers.BitConverter.EndianBitConverter.Little">
+            <summary>
+            Gets a static instance of a <see cref="T:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter"/>.
+            </summary>
+        </member>
+        <member name="P:System.Buffers.Helpers.BitConverter.EndianBitConverter.IsLittleEndian">
+            <summary>
+            Gets a value indicating whether this converter instance is Little Endian.
+            </summary>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Boolean)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Boolean"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Char)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Int16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Int32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Int64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.UInt16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.UInt32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.UInt64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Single)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.GetBytes(System.Double)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToBoolean(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Boolean"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToChar(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToUInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToUInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToUInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToSingle(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.EndianBitConverter.ToDouble(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="T:System.Buffers.Helpers.BitConverter.IBitConverter">
+            <summary>
+            The <see cref="T:System.Buffers.Helpers.BitConverter.IBitConverter"/> interface offers methods to convert from and to a byte[].
+            </summary>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Boolean)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Boolean"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Char)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Int16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Int32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Int64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.UInt16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.UInt32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.UInt64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Single)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.GetBytes(System.Double)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToChar(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToUInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToUInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToUInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToSingle(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToDouble(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.IBitConverter.ToBoolean(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Boolean"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="T:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter">
+            <summary>
+            The <see cref="T:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter"/> class offers methods to convert to and from a byte[] in a Little Endian manner.
+            </summary>
+        </member>
+        <member name="P:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.IsLittleEndian">
+            <summary>
+            Indicates if this converter instance is Little Endian.
+            </summary>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Char)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Int16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Int32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Int64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.UInt16)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.UInt32)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.UInt64)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Single)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.GetBytes(System.Double)">
+            <summary>
+            Returns a byte[] representation of a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The value to convert.</param>
+            <returns>The byte[] with the converted value.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToChar(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Char"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Int64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToUInt16(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt16"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToUInt32(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToUInt64(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.UInt64"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToSingle(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Single"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+        <member name="M:System.Buffers.Helpers.BitConverter.LittleEndianBitConverter.ToDouble(System.SpanByte,System.Int32)">
+            <summary>
+            Converts a <see cref="T:System.SpanByte"/> to a <see cref="T:System.Double"/>.
+            </summary>
+            <param name="value">The <see cref="T:System.SpanByte"/> that points to the data to convert.</param>
+            <param name="index">The index where the data can be found.</param>
+            <returns>The converted data.</returns>
+        </member>
+    </members>
+</doc>
